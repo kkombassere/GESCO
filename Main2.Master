@@ -1,0 +1,189 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Main2.Master.cs" Inherits="GESCO.MainMaster2" %>
+
+<%@ Register Src="~/Account/OpenAuthProviders.ascx" TagPrefix="uc" TagName="OpenAuthProviders" %>
+
+<!DOCTYPE html>
+
+<html lang="fr">
+<head runat="server">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - GESCO</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+       <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+    <link href="Content/Form.css" rel="stylesheet" />
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+          <nav class="navbar navbar-expand-lg py-1 navbar-light py-md-1">
+             <div class="container">
+                <div class="navbar-header">
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                       <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <a class="navbar-brand mb-0 h1" runat="server" href="~/FrmLogin.aspx">GESCO</a>
+                </div>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                     <ul class="navbar-nav mr-auto">
+                         <li><a runat="server" id="adminLink" visible="false" 
+                            href="~/Admin/AdminPage">Admin</a>
+                         </li>
+                       <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                              Parametrage
+                            </a>
+                          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+<%--                       <li><a href="~/Screens2/Cohorte.aspx"></a></li>--%>
+                              <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/Cohorte.aspx") %>'>Gestion des Cohortes</a>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/Filieres.aspx") %>'>Gestion des Filieres</a>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/Pays.aspx") %>'>Pays</a>
+                              <div class="dropdown-divider"></div>
+                             <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/UE.aspx") %>'>Unites d'Enseignements</a>
+                            </div>
+                          </li>
+
+                          <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                              Enseignement
+                            </a>
+                          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                              <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/Etudiant.aspx") %>'>Enrollement des Etudiants</a>
+                              <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/Enseignant.aspx") %>'>Gestion des Enseignants</a>
+                                <div class="dropdown-divider"></div>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/EC.aspx") %>'>Elements Constitutifs des UE</a>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/UEParFiliere.aspx") %>'>Unites d'Enseignements par Filiere</a>
+                               <div class="dropdown-divider"></div>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/Attribution.aspx") %>'>Attribution des volumes horaires</a>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/Programmation.aspx") %>'>Programmations des cours</a>
+                            </div>
+                          </li>
+
+                           <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown3" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                              Evaluations
+                            </a>
+                          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/SaisieDesNotes.aspx") %>'>Saisie des notes</a>
+                             <%--    <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/ResultatsLicence3ans.aspx") %>'>Notes Licence 3ans</a>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/ResultatsMaster.aspx") %>'>Notes Master</a>
+                              <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/MigrationSession.aspx") %>'>Session Normale Vers Session Rattrapage</a>--%>
+                              <div class="dropdown-divider"></div>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/GestionSoutenance.aspx") %>'>Gestion Soutenances</a>
+                                <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/GestionMemoire.aspx") %>'>Liste Memoire</a>
+
+
+                          </div>
+                          </li>
+
+                          <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown4" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                              Deliberations
+                            </a>
+                          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                             <%--    <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/MembreJury.aspx") %>'>Membres de jury des deliberations</a>
+                                                             <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/Deliberations.aspx") %>'>Deliberations</a>--%>
+                              <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/CalculMoyenneModule.aspx") %>'>Calcul Moyenne Module</a>
+                              <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/Deliberations.aspx") %>'>Gestion des deliberations</a>
+                              <div class="dropdown-divider"></div>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/ReleveNote.aspx") %>'>Gestion des releves</a>
+<%--                           <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/ReleveMasterPro.aspx") %>'>Relevés du Master Pro</a>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/ReleveMasterRech.aspx") %>'>Relevés du Master Recherche</a>--%>
+                            </div>
+                          </li>
+
+                           <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown5" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                              Tableau de bords
+                            </a>
+                          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+<%--                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/EtatEtudiant.aspx") %>'>Tableau de bords</a>--%>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/EtatEtudiant.aspx") %>'>Etudiants par Filiere</a>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/EtatEtudiant.aspx") %>'>Statistique de resultats</a>
+                            </div>
+                          </li>
+
+                          <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown6" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                              <b class="caret">?</b>
+                            </a>
+                          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                 <%--  <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/Aide.aspx") %>'>?</a></li>--%>
+                               <a class="dropdown-item" href= '<%=ResolveClientUrl("~/Screens2/Apropos.aspx") %>'>A propos</a>
+                            </div>
+                          </li>
+
+                    </ul>
+                    
+                    <asp:LoginView runat="server" ViewStateMode="Disabled">
+                        <AnonymousTemplate>
+                           <%-- Salut Invité!!--%>
+                            <ul class="nav navbar-nav navbar-right">
+                               <%-- <li><a runat="server" href="~/Account/Register">Register</a></li>--%>
+                                <li><a runat="server" href="Default.aspx">Se deconnecter</a></li>
+                            </ul>
+                        </AnonymousTemplate>
+                        <LoggedInTemplate>
+                             <%--Hi <%= Context.User.Identity.Name %>--%>
+                            <ul class="nav navbar-nav navbar-right">
+                                <li><a runat="server" href="#" title="Utilisateur">Salut, <%: Context.User.Identity.GetUserName() %> !</a></li>
+                                <li>
+                                    <asp:LoginStatus runat="server" LogoutAction="Redirect" LogoutText="Log off" LogoutPageUrl="~/" OnLoggingOut="Unnamed_LoggingOut" />
+                                </li>
+                            </ul>
+                        </LoggedInTemplate>
+                    </asp:LoginView>
+                   
+                </div>
+            </div>
+         </nav>
+        <div id="TitleContent" style="text-align: center;border-style:None;padding-top: 0px;margin-top: 30px;">
+            <a runat="server" href="~/">
+                <asp:Image  ID="Image1" runat="server" ImageUrl="~/Images/logo.jpg" BorderStyle="None" />
+            </a>  
+            <br />  
+        </div>
+
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr />
+            <footer>
+                 <p>&copy; <%: DateTime.Now.Year %> - Kouliga Kombassere</p>
+            </footer>
+        </div>
+    </form>
+     <script src='<%= ResolveUrl("~/Scripts/jquery-3.4.1.min.js") %>'></script>
+    <script src='<%= ResolveUrl("~/Scripts/popper.min.js") %>'></script>
+    <script src='<%= ResolveUrl("~/Scripts/bootstrap.min.js") %>'></script>
+
+    <script src='<%= ResolveUrl("~/Scripts/bootstrap-material-design.js") %>'></script>
+    <script src='<%= ResolveUrl("~/Scripts/bootstrap-material-design.js") %>'></script>
+    <script>$(document).ready(function () { $('body').bootstrapMaterialDesign(); });</script>
+</body>
+</html>
